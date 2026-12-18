@@ -43,7 +43,7 @@ CACHE_TTL = 60
 FETCH_RETRIES = 3
 IST = ZoneInfo("Asia/Kolkata")
 MARKET_OPEN, MARKET_CLOSE = (9, 15), (15, 30)
-RENKO_BOX = "auto"
+RENKO_BOX = 45
 RENKO_STRICT = False
 
 

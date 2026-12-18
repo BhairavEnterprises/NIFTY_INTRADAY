@@ -1,0 +1,27 @@
+# test_backtest.py
+import pandas as pd
+from indicators import calculate_indicators, calculate_renko
+from backtest import backtest_signals
+
+def mock_signal(five, fifteen, renko, oc_summary=None):
+    last = five.iloc[-1]
+    ce = int(last["Close"] > last["EMA20"]) + int(last["Close"] > last["EMA50"])
+    pe = 2 - ce
+    if ce >= 2 and ce > pe:    sig = "BUY CE"
+    elif pe >= 2 and pe > ce:  sig = "BUY PE"
+    else:                      sig = "WAIT"
+    return sig, ce, pe, {}, {}, 0, 8
+
+# fake 5m data — up trend
+idx = pd.date_range("2025-01-01 09:15", periods=200, freq="5min")
+close = pd.Series(range(24000, 24200), index=idx, dtype=float)
+df = pd.DataFrame({
+    "Open": close, "High": close + 10, "Low": close - 10,
+    "Close": close, "Volume": 1000,
+})
+df = calculate_indicators(df)
+df15 = calculate_indicators(df.iloc[::3].copy())  # crude 15m
+
+result = backtest_signals(df, df15, mock_signal, min_score=2, min_warmup_bars=20)
+print(result["summary"])
+print(result["trades"][:2])

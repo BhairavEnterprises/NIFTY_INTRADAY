@@ -20,19 +20,85 @@ from indicators import (calculate_indicators, calculate_renko,
 from option_chain import (load_option_chain, prepare_option_chain,
                           option_chain_summary, option_chain_check)
 
+
 # ============================================================
 # CONFIG
 # ============================================================
-st.set_page_config(page_title="NIFTY INTRADAY AI", page_icon="📈", layout="wide")
+st.set_page_config(
+    page_title="NIFTY INTRADAY AI",
+    page_icon="📈",
+    layout="centered",
+    initial_sidebar_state="expanded"
+)
+
 st.markdown("""
 <style>
-.stApp {background-color:#0b1220;color:#ffffff;}
-[data-testid="stMetric"] {background:#172338;padding:14px;border-radius:10px;}
-.signal-badge{display:inline-block;padding:14px 28px;border-radius:12px;
-  font-size:26px;font-weight:700;letter-spacing:1px;}
-.badge-ce  {background:#0f5132;color:#75e2a3;border:2px solid #198754;}
-.badge-pe  {background:#58151c;color:#ff9aa3;border:2px solid #dc3545;}
-.badge-wait{background:#3b3413;color:#ffd75e;border:2px solid #c4a000;}
+.stApp {
+    background-color: #0b1220;
+    color: #ffffff;
+}
+
+/* Compact dashboard width */
+.block-container {
+    max-width: 1150px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
+/* Compact metrics */
+[data-testid="stMetric"] {
+    background: #172338;
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 1.35rem;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.78rem;
+}
+
+/* Compact headings */
+h1 {font-size: 1.65rem !important;}
+h2 {font-size: 1.25rem !important;}
+h3 {font-size: 1.05rem !important;}
+
+/* Compact vertical spacing */
+[data-testid="stVerticalBlock"] {
+    gap: 0.55rem;
+}
+
+/* Signal badges */
+.signal-badge {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 9px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.badge-ce {
+    background: #0f5132;
+    color: #75e2a3;
+    border: 2px solid #198754;
+}
+
+.badge-pe {
+    background: #58151c;
+    color: #ff9aa3;
+    border: 2px solid #dc3545;
+}
+
+.badge-wait {
+    background: #3b3413;
+    color: #ffd75e;
+    border: 2px solid #c4a000;
+}
 </style>
 """, unsafe_allow_html=True)
 

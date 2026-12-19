@@ -1,0 +1,47 @@
+
+name: NIFTY Intraday AI - Code Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q app.py indicators.py option_chain.py backtest.py
+
+      - name: Test module imports
+        run: |
+          python -c "import indicators; import option_chain; import backtest; print('Module imports successful')"
+
+      - name: Check required files
+        run: |
+          test -f app.py
+          test -f indicators.py
+          test -f option_chain.py
+          test -f backtest.py
+          test -f requirements.txt
+          echo "All required files found"
